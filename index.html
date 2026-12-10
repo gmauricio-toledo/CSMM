@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>60° Congreso Nacional SMM · Hermosillo 2027 · Comité Organizador Local</title>
+<meta name="description" content="Primera reunión del Comité Organizador Local del 60° Congreso Nacional de la Sociedad Matemática Mexicana. Universidad de Sonora, 18 al 22 de octubre de 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d1b2e; --ink-2:#3a4a5f; --ink-3:#6b7a8f; --line:#dfe5ec; --bg:#f4f6f9; --card:#ffffff;
+  --navy:#0b2545; --blue:#1d4ed8; --blue-2:#3b82f6; --sky:#93c5fd; --slate:#64748b; --pale:#e8eef7;
+  --ax1:#0b2545; --ax2:#1d4ed8; --ax3:#0369a1; --ax4:#475569;
+  --r:16px; --shadow:0 1px 2px rgba(13,27,46,.05),0 8px 24px rgba(13,27,46,.06);
+  --head:"Manrope",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+body{overflow-x:clip;font-family:var(--body);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;line-height:1.45}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.slide{min-height:100vh;min-height:100dvh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,5vh,64px) clamp(20px,6vw,96px);position:relative}
+.wrap{width:100%;max-width:1280px;margin:0 auto}
+.kicker{font:600 13px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
+h2{font:800 clamp(30px,4.2vw,54px)/1.05 var(--head);letter-spacing:-.025em;color:var(--navy)}
+.lead{font-size:clamp(15px,1.25vw,18px);color:var(--ink-3);margin-top:12px;max-width:62ch}
+.head{margin-bottom:clamp(20px,4vh,44px)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.in .rv{opacity:1;transform:none}
+.in .rv.d1{transition-delay:.08s}.in .rv.d2{transition-delay:.16s}.in .rv.d3{transition-delay:.24s}.in .rv.d4{transition-delay:.32s}.in .rv.d5{transition-delay:.4s}
+
+/* ---------- 1 portada ---------- */
+#s1{background:radial-gradient(1200px 700px at 85% 10%,#1e3a8a 0%,transparent 60%),linear-gradient(160deg,#071a33 0%,#0b2545 55%,#0f2f57 100%);color:#fff;overflow:hidden}
+#s1 .grid-bg{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)}
+#s1 svg.arcs{position:absolute;right:-8vw;top:50%;transform:translateY(-50%);width:min(62vw,820px);height:auto;opacity:.9}
+#s1 .wrap{position:relative;z-index:1}
+.badge{display:inline-flex;align-items:center;gap:10px;font:600 13px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--sky);border:1px solid rgba(147,197,253,.35);padding:8px 14px;border-radius:999px}
+.badge i{width:7px;height:7px;border-radius:50%;background:#60a5fa;box-shadow:0 0 0 4px rgba(96,165,250,.2)}
+#s1 h1{font:800 clamp(44px,7.4vw,108px)/.95 var(--head);letter-spacing:-.04em;margin:28px 0 10px}
+#s1 h1 span{display:block;color:#93c5fd}
+#s1 .sub{font:500 clamp(17px,1.7vw,24px)/1.35 var(--head);color:#cbd5e1;max-width:40ch}
+.meta{display:flex;flex-wrap:wrap;gap:clamp(20px,4vw,56px);margin-top:clamp(28px,6vh,64px);padding-top:26px;border-top:1px solid rgba(255,255,255,.14);max-width:820px}
+.meta div small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#94a3b8;margin-bottom:6px}
+.meta div b{font:700 clamp(17px,1.6vw,22px) var(--head)}
+.meta .cd b{color:#93c5fd}
+.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:12px;color:#94a3b8;letter-spacing:.08em;display:flex;gap:8px;align-items:center}
+.hint kbd{font:600 11px var(--body);border:1px solid rgba(255,255,255,.25);border-radius:5px;padding:2px 6px}
+
+/* ---------- 2 cifras ---------- */
+.fig{display:grid;grid-template-columns:1.05fr 2fr;gap:clamp(16px,2vw,28px);align-items:stretch}
+.hero-num{background:var(--navy);color:#fff;border-radius:22px;padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.hero-num::after{content:"";position:absolute;right:-60px;bottom:-60px;width:240px;height:240px;border-radius:50%;border:40px solid rgba(147,197,253,.08)}
+.hero-num .n{font:800 clamp(64px,9vw,132px)/1 var(--head);letter-spacing:-.04em}
+.hero-num .l{font:600 clamp(16px,1.4vw,20px) var(--head);color:#cbd5e1;margin-top:8px}
+.hero-num .s{font-size:14px;color:#94a3b8;margin-top:auto;padding-top:28px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.4vw,18px)}
+.tile{background:var(--card);border-radius:var(--r);padding:clamp(16px,1.8vw,26px);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:4px}
+.tile .n{font:800 clamp(34px,3.6vw,52px)/1 var(--head);color:var(--navy);letter-spacing:-.03em}
+.tile .l{font-weight:600;color:var(--ink);font-size:15px}
+.tile .s{font-size:13px;color:var(--ink-3)}
+.tile.team{background:var(--pale);box-shadow:none}
+.tile.team .n{color:var(--blue)}
+.grp-label{grid-column:1/-1;font:600 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-top:6px}
+
+/* ---------- 3 sede ---------- */
+.week{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:clamp(20px,3.5vh,36px)}
+.day{background:var(--card);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);border-top:4px solid var(--blue)}
+.day.pre{border-top-color:var(--sky);background:#fbfcfe}
+.day small{font:600 12px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.day b{display:block;font:800 30px/1.1 var(--head);color:var(--navy);margin:2px 0}
+.day span{font-size:13px;color:var(--ink-2)}
+.venue{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(16px,2vw,28px)}
+.panel{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:clamp(18px,2vw,28px)}
+.panel h3{font:700 18px var(--head);color:var(--navy);margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.rec{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.rec:first-of-type{border-top:0}
+.rec .ic{width:40px;height:40px;border-radius:12px;background:var(--pale);display:grid;place-items:center;flex:none}
+.rec .ic svg{width:20px;height:20px;stroke:var(--blue)}
+.rec b{font:700 16px var(--head);display:block}
+.rec span{font-size:13px;color:var(--ink-3)}
+.pill{font:600 11px var(--body);letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.ok{background:#dcfce7;color:#166534}
+.wip{background:#dbeafe;color:#1e40af}
+.tbd{background:#eef2f6;color:#475569}
+.rec .pill{margin-left:auto}
+.req{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rq{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.rq .n{font:800 28px/1.1 var(--head);color:var(--navy)}
+.rq .n small{font-size:14px;font-weight:600;color:var(--ink-3)}
+.rq .l{font-size:13.5px;color:var(--ink-2);flex:1}
+.rq .pill{align-self:flex-start;margin-top:8px}
+
+/* ---------- 4 comité ---------- */
+#s4 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:22px}
+.lead-row{display:flex;gap:12px;flex-wrap:wrap}
+.leadc{background:var(--navy);color:#fff;border-radius:14px;padding:12px 18px;min-width:220px}
+.leadc b{white-space:nowrap}
+.leadc small{display:block;font:600 11px var(--body);letter-spacing:.12em;text-transform:uppercase;color:#93c5fd;margin-bottom:3px}
+.leadc b{font:700 17px var(--head)}
+.leadc.sec{background:#1e3a5f}
+.axes{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.4vw,20px);align-items:start}
+.axis-col{display:flex;flex-direction:column;gap:18px}
+.axis h4{font:700 13px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--ax);display:flex;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:10px;border-bottom:2px solid var(--ax)}
+.axis h4 em{font-style:normal;margin-left:auto;color:var(--ink-3);font-weight:600;letter-spacing:0}
+.cm{width:100%;text-align:left;background:var(--card);border-radius:12px;padding:11px 14px;margin-bottom:8px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:5px;border-left:3px solid var(--ax);transition:transform .2s,box-shadow .2s}
+.cm:hover,.cm:focus-visible{transform:translateY(-2px);box-shadow:0 2px 4px rgba(13,27,46,.06),0 14px 30px rgba(13,27,46,.1);outline:none}
+.cm .t{font:700 14.5px/1.25 var(--head);color:var(--ink)}
+.cm .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cm .who{font-size:13px;color:var(--ink-2);display:flex;flex-direction:column;gap:1px;min-width:0}
+.cm .row{align-items:flex-end}
+.cm.blk{padding:14px}
+.subs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.subs span{font:600 12px/1.2 var(--body);color:var(--navy);background:var(--pale);padding:5px 8px;border-radius:7px}
+.cm.blk .who{font-weight:500;color:var(--ink);gap:3px}
+.cm.blk .row{flex-direction:column;align-items:flex-start;gap:10px}
+.cm .who.none{color:var(--ink-3);font-style:italic}
+.seats{display:flex;gap:4px;flex:none}
+.seats i{width:9px;height:9px;border-radius:50%;background:var(--ax)}
+.seats i.e{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ax);opacity:.55}
+.legend{display:flex;gap:18px;align-items:center;font-size:12.5px;color:var(--ink-3);margin-top:14px;flex-wrap:wrap}
+.legend .seats i{--ax:var(--slate)}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(7,20,40,.35);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(480px,100%);background:#fff;z-index:41;transform:translateX(102%);transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s .35s;visibility:hidden;display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(13,27,46,.18)}
+.open .scrim{opacity:1;pointer-events:auto}
+.open .drawer{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.dr-top{padding:30px 32px 24px;background:var(--ax);color:#fff;position:relative}
+.dr-top small{font:600 12px var(--body);letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.dr-top h3{font:800 26px/1.15 var(--head);letter-spacing:-.02em;margin-top:8px}
+.dr-x{position:absolute;top:18px;right:18px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:20px;line-height:36px}
+.dr-x:hover{background:rgba(255,255,255,.25)}
+.dr-body{padding:26px 32px;overflow:auto;flex:1}
+.dr-sec{margin-bottom:26px}
+.dr-sec>small{display:block;font:600 11.5px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--pale);color:var(--navy);font:600 14.5px var(--head);padding:8px 14px;border-radius:10px}
+.chips{flex-direction:column;align-items:flex-start}
+.chip.none{background:#f1f5f9;color:var(--ink-3);font-style:italic;font-weight:500}
+.cap{display:flex;align-items:center;gap:16px}
+.cap .seats i{width:14px;height:14px}
+.cap span{font-size:14px;color:var(--ink-2)}
+.fn{list-style:none;display:flex;flex-direction:column;gap:10px}
+.fn li{display:flex;gap:12px;font-size:15px;color:var(--ink-2)}
+.fn li.sb{justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}
+.fn li.sb:first-child{border-top:0;padding-top:0}
+.fn li.sb::before{display:none}
+.fn li.sb b{display:block;font:700 15px var(--head);color:var(--ink)}
+.fn li.sb span{font-size:13.5px;color:var(--ink-3)}
+.fn li.sb em{font-style:normal;font-size:12px;color:var(--ink-3);white-space:nowrap;padding-top:2px}
+.note{font-size:14px;color:var(--ink-2);background:var(--bg);border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.fn li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--ax);margin-top:8px}
+.key{display:flex;gap:14px;align-items:center;background:var(--bg);border-radius:12px;padding:12px 14px}
+.key b{font:800 18px var(--head);color:var(--navy);white-space:nowrap}
+.key span{font-size:14px;color:var(--ink-2)}
+.dr-nav{display:flex;justify-content:space-between;padding:14px 24px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-3)}
+.dr-nav button{padding:8px 10px;border-radius:8px}
+.dr-nav button:hover{background:var(--bg);color:var(--ink)}
+
+/* ---------- 5 próximas ---------- */
+.next{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(16px,2vw,32px)}
+.col-h{display:flex;align-items:center;gap:10px;font:700 14px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin-bottom:14px}
+.col-h i{width:10px;height:10px;border-radius:3px;background:var(--blue)}
+.col-h.smm i{background:var(--slate)}
+.ev{display:grid;grid-template-columns:86px 1fr;gap:18px;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:16px 18px;margin-bottom:12px;align-items:start}
+.ev .dt{text-align:center;border-radius:12px;background:var(--blue);color:#fff;padding:10px 4px}
+.ev .dt b{display:block;font:800 30px/1 var(--head)}
+.ev .dt small{font:600 12px var(--body);letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.ev ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.ev li{font-size:15px;color:var(--ink);line-height:1.35}
+.ev li span{display:block;font-size:12.5px;color:var(--ink-3);margin-top:1px}
+.ev .in-d{font:600 12px var(--body);color:var(--blue);margin-bottom:6px;letter-spacing:.02em}
+.smm .ev .dt{background:#e2e8f0;color:var(--navy)}
+.smm .ev .in-d{color:var(--slate)}
+.smm .ev{box-shadow:none;border:1px solid var(--line);background:transparent}
+
+/* ---------- 6 timeline ---------- */
+.tl-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.seg{display:inline-flex;background:#e7ecf2;border-radius:10px;padding:4px}
+.seg button{padding:7px 14px;border-radius:8px;font-size:13.5px;font-weight:600;color:var(--ink-3)}
+.seg button.on{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.months{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;position:relative}
+.mo{background:var(--card);border-radius:12px;padding:12px 8px 10px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;gap:8px;border:2px solid transparent;transition:border-color .2s,transform .2s}
+.mo:hover{transform:translateY(-2px)}
+.mo.on{border-color:var(--blue)}
+.mo.past{opacity:.45}
+.mo b{font:700 14px var(--head);color:var(--navy)}
+.mo .dots{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;min-height:22px;max-width:64px}
+.mo .dots i{width:8px;height:8px;border-radius:50%;background:#cbd5e1}
+.mo .dots i.c{background:var(--blue)}
+.mo .ct{font-size:11.5px;line-height:1.25;color:var(--ink-3);text-align:center}
+.mo.evm{background:var(--navy)}
+.mo.evm b,.mo.evm .ct{color:#fff}
+.list{margin-top:16px;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:6px 22px;max-height:min(44vh,420px);min-height:min(30vh,240px);overflow:auto}
+.it{display:grid;grid-template-columns:110px 1fr auto;gap:16px;padding:12px 0;border-top:1px solid var(--line);align-items:center}
+.it:first-child{border-top:0}
+.it .d{font:700 14px var(--head);color:var(--navy)}
+.it .a{font-size:14.5px}
+.it .a span{display:block;font-size:12.5px;color:var(--ink-3)}
+.tag{font:600 11px var(--body);letter-spacing:.06em;padding:4px 9px;border-radius:6px}
+.tag.c{background:#dbeafe;color:#1e40af}
+.tag.s{background:#eef2f6;color:#475569}
+.it.done{opacity:.45}
+.empty{padding:22px 0;color:var(--ink-3);font-size:14px}
+
+/* ---------- 7 cierre ---------- */
+#s7{background:linear-gradient(160deg,#071a33,#0b2545 60%,#12345f);color:#fff}
+#s7 h2{color:#fff}
+#s7 .kicker{color:#93c5fd}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:clamp(24px,5vh,48px)}
+.st{border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:22px;background:rgba(255,255,255,.04)}
+.st .k{font:800 15px var(--head);color:#93c5fd;margin-bottom:12px}
+.st b{display:block;font:700 18px/1.25 var(--head);margin-bottom:6px}
+.st span{font-size:14px;color:#cbd5e1}
+.bye{margin-top:clamp(30px,7vh,72px);display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.14);padding-top:24px}
+.bye b{font:800 clamp(26px,3vw,40px) var(--head);letter-spacing:-.02em}
+.bye span{color:#94a3b8;font-size:14px}
+
+/* nav */
+.nav{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:30}
+.nav button{width:10px;height:10px;border-radius:50%;background:rgba(100,116,139,.35);transition:all .25s;position:relative}
+.nav button.on{background:var(--blue);height:26px;border-radius:6px}
+.nav.dark button{background:rgba(255,255,255,.3)}
+.nav.dark button.on{background:#93c5fd}
+.nav button span{position:absolute;right:20px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:12px;font-weight:600;background:var(--navy);color:#fff;padding:4px 8px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s}
+.nav button:hover span{opacity:1}
+.pager{position:fixed;left:24px;bottom:20px;font:600 12px var(--body);letter-spacing:.08em;color:var(--ink-3);z-index:30}
+.pager.dark{color:#94a3b8}
+
+@media (max-width:1100px){
+  .axes{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:900px){
+  html{scroll-snap-type:none}
+  .fig,.venue,.next{grid-template-columns:minmax(0,1fr)}
+  .rec{flex-wrap:wrap}.rec>div:nth-child(2){flex:1;min-width:0}
+  .tiles,.req{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rq .pill{white-space:normal}
+  .week{grid-template-columns:repeat(3,1fr)}
+  .months{grid-template-columns:repeat(5,1fr)}
+  .nav,.pager,.hint{display:none}
+  #s1 svg.arcs{opacity:.35;right:-30vw;width:110vw}
+  .it{grid-template-columns:80px 1fr}
+  .it .tag{grid-column:2;justify-self:start}
+}
+@media (max-width:560px){.axes,.steps{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}}
+@media print{
+  html{scroll-snap-type:none}.slide{min-height:auto;page-break-after:always}.rv{opacity:1;transform:none}.nav,.pager,.hint{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav" aria-label="Secciones"></nav>
+<div class="pager" id="pager"></div>
+
+<!-- 1 PORTADA -->
+<section class="slide" id="s1" data-title="Inicio" data-dark>
+  <div class="grid-bg"></div>
+  <svg class="arcs" viewBox="0 0 800 800" fill="none" aria-hidden="true">
+    <circle cx="400" cy="400" r="380" stroke="rgba(147,197,253,.10)" stroke-width="1"/>
+    <circle cx="400" cy="400" r="300" stroke="rgba(147,197,253,.14)" stroke-width="1"/>
+    <circle cx="400" cy="400" r="220" stroke="rgba(147,197,253,.18)" stroke-width="1"/>
+    <circle cx="400" cy="400" r="140" stroke="rgba(147,197,253,.22)" stroke-width="1"/>
+    <path d="M20 400 Q 210 120 400 400 T 780 400" stroke="rgba(96,165,250,.55)" stroke-width="2"/>
+    <path d="M20 400 Q 210 680 400 400 T 780 400" stroke="rgba(96,165,250,.25)" stroke-width="2"/>
+    <line x1="400" y1="20" x2="400" y2="780" stroke="rgba(147,197,253,.12)"/>
+    <line x1="20" y1="400" x2="780" y2="400" stroke="rgba(147,197,253,.12)"/>
+    <circle cx="400" cy="400" r="5" fill="#93c5fd"/>
+    <circle cx="210" cy="260" r="4" fill="#60a5fa"/>
+    <circle cx="590" cy="540" r="4" fill="#60a5fa"/>
+  </svg>
+  <div class="wrap">
+    <div class="badge rv"><i></i>Primera reunión · Comité Organizador Local</div>
+    <h1 class="rv d1">60° Congreso Nacional<span>de la SMM</span></h1>
+    <p class="sub rv d2">Sociedad Matemática Mexicana · Hermosillo 2027</p>
+    <div class="meta rv d3">
+      <div><small>Fechas</small><b>18 – 22 oct 2027</b></div>
+      <div><small>Sede</small><b>Universidad de Sonora</b></div>
+      <div class="cd"><small>Faltan</small><b><span id="cd">—</span> días</b></div>
+    </div>
+  </div>
+  <div class="hint"><kbd>↓</kbd> o <kbd>espacio</kbd> para avanzar</div>
+</section>
+
+<!-- 2 CIFRAS -->
+<section class="slide" id="s2" data-title="El congreso en cifras">
+  <div class="wrap">
+    <div class="head rv"><div class="kicker">Magnitud del evento</div><h2>El congreso en cifras</h2></div>
+    <div class="fig">
+      <div class="hero-num rv d1">
+        <div><div class="n" data-count="1500">0</div><div class="l">asistentes presenciales esperados</div></div>
+        <div class="s">Cinco días de actividad simultánea en el campus Hermosillo.</div>
+      </div>
+      <div class="tiles">
+        <div class="grp-label rv d1">Programa académico</div>
+        <div class="tile rv d1"><div class="n" data-count="22">0</div><div class="l">áreas temáticas</div></div>
+        <div class="tile rv d2"><div class="n" data-count="13">0</div><div class="l">sesiones especiales</div><div class="s">simultáneas</div></div>
+        <div class="tile rv d2"><div class="n" data-count="9">0</div><div class="l">plenarias</div><div class="s">+ 5 cursos y talleres de docencia</div></div>
+        <div class="grp-label rv d3">Equipo local</div>
+        <div class="tile team rv d3"><div class="n" data-count="15">0</div><div class="l">comisiones</div></div>
+        <div class="tile team rv d4"><div class="n" data-count="40" data-pre="30 – ">0</div><div class="l">integrantes del comité</div></div>
+        <div class="tile team rv d5"><div class="n" data-count="100" data-plus>0</div><div class="l">personas de staff</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 SEDE -->
+<section class="slide" id="s3" data-title="Fechas y espacios">
+  <div class="wrap">
+    <div class="head rv"><div class="kicker">Fechas acordadas y sede</div><h2>Una semana en la UNISON</h2></div>
+    <div class="week">
+      <div class="day pre rv d1"><small>Dom</small><b>17</b><span>Registro y brindis de bienvenida</span></div>
+      <div class="day rv d1"><small>Lun</small><b>18</b><span>Congreso</span></div>
+      <div class="day rv d2"><small>Mar</small><b>19</b><span>Congreso</span></div>
+      <div class="day rv d2"><small>Mié</small><b>20</b><span>Congreso</span></div>
+      <div class="day rv d3"><small>Jue</small><b>21</b><span>Congreso</span></div>
+      <div class="day rv d3"><small>Vie</small><b>22</b><span>Congreso</span></div>
+    </div>
+    <div class="venue">
+      <div class="panel rv d2">
+        <h3>Recintos confirmados</h3>
+        <div class="rec"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg></div><div><b>Auditorio del Centro de las Artes</b><span>Campus Hermosillo</span></div><span class="pill ok">Confirmado</span></div>
+        <div class="rec"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M8 3v3M16 3v3"/></svg></div><div><b>Salón de Convenciones</b><span>Centro de las Artes</span></div><span class="pill ok">Confirmado</span></div>
+        <div class="rec"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c0-6 3.6-10 8-10s8 4 8 10M12 10V4M8 20v-3M16 20v-3M12 20v-3"/></svg></div><div><b>Auditorio “Manuel Rivera Zamudio”</b><span>Campus Hermosillo</span></div><span class="pill ok">Confirmado</span></div>
+      </div>
+      <div class="panel rv d3">
+        <h3>Lo que pide la SMM</h3>
+        <div class="req">
+          <div class="rq"><div class="n">500</div><div class="l">auditorio para la inauguración</div><span class="pill ok">Auditorios confirmados</span></div>
+          <div class="rq"><div class="n">300</div><div class="l">auditorio para plenarias y mesas</div><span class="pill ok">Auditorios confirmados</span></div>
+          <div class="rq"><div class="n">28 <small>× 40</small></div><div class="l">aulas como mínimo</div><span class="pill wip">En gestión</span></div>
+          <div class="rq"><div class="n">30</div><div class="l">carteles por día, con mamparas</div><span class="pill tbd">Por definir</span></div>
+          <div class="rq"><div class="n">~15</div><div class="l">stands de expositores</div><span class="pill tbd">Por definir</span></div>
+          <div class="rq"><div class="n">4</div><div class="l">áreas: registro, información, caja y kits</div><span class="pill tbd">Por definir</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 COMITÉ -->
+<section class="slide" id="s4" data-title="Comisiones">
+  <div class="wrap">
+    <div class="head">
+      <div class="rv"><div class="kicker">Comité Organizador Local</div><h2>15 comisiones</h2></div>
+      <div class="lead-row rv d1">
+        <div class="leadc"><small>Coordinación general</small><b>Mauricio Toledo Acosta</b></div>
+        <div class="leadc sec"><small>Secretaría del comité</small><b>Manuel Adrian Acuña Zegarra</b></div>
+      </div>
+    </div>
+    <div class="axes" id="axes"></div>
+    <div class="legend rv d4">
+      <span>Toca una comisión para ver sus funciones.</span>
+      <span style="display:flex;gap:8px;align-items:center"><span class="seats"><i></i></span> lugar ocupado</span>
+      <span style="display:flex;gap:8px;align-items:center"><span class="seats"><i class="e"></i></span> lugar disponible (máximo por comisión)</span>
+    </div>
+  </div>
+</section>
+
+<!-- 5 PRÓXIMAS -->
+<section class="slide" id="s5" data-title="Próximas fechas">
+  <div class="wrap">
+    <div class="head rv"><div class="kicker">Lo que viene</div><h2>Próximas fechas</h2></div>
+    <div class="next">
+      <div class="rv d1"><div class="col-h"><i></i>Entregas del comité local</div><div id="nextCol"></div></div>
+      <div class="smm rv d2"><div class="col-h smm"><i></i>Fechas importantes de la SMM</div><div id="nextSmm"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 TIMELINE -->
+<section class="slide" id="s6" data-title="Línea de tiempo">
+  <div class="wrap">
+    <div class="head rv" style="margin-bottom:18px"><div class="kicker">Enero – octubre 2027</div><h2>53 fechas importantes rumbo a octubre</h2></div>
+    <div class="tl-bar rv d1">
+      <div class="seg" id="flt"><button class="on" data-f="all">Todos</button><button data-f="col">Comité local</button><button data-f="smm">SMM</button></div>
+      <div class="legend" style="margin:0"><span style="display:flex;gap:6px;align-items:center"><i style="width:9px;height:9px;border-radius:50%;background:var(--blue);display:inline-block"></i>Comité local</span><span style="display:flex;gap:6px;align-items:center"><i style="width:9px;height:9px;border-radius:50%;background:#cbd5e1;display:inline-block"></i>SMM</span></div>
+    </div>
+    <div class="months rv d2" id="months"></div>
+    <div class="list rv d3" id="list"></div>
+  </div>
+</section>
+
+<!-- 7 CIERRE -->
+<section class="slide" id="s7" data-title="Siguientes pasos" data-dark>
+  <div class="wrap">
+    <div class="rv"><div class="kicker">Para arrancar</div><h2>Siguientes pasos</h2></div>
+    <div class="steps">
+      <div class="st rv d1"><div class="k">01</div><b>Leer la guía de tu comisión</b><span>Funciones, fechas y experiencia de congresos anteriores.</span></div>
+      <div class="st rv d2"><div class="k">02</div><b>Integrar tu equipo</b><span>Proponer integrantes sin rebasar el máximo de tu comisión.</span></div>
+      <div class="st rv d3"><div class="k">03</div><b>Unirte a Teams</b><span>Un canal por comisión, con archivos y cronograma compartidos.</span></div>
+      <div class="st rv d4"><div class="k">04</div><b>Marcar tus fechas</b><span>Primer corte del comité local: 13 de marzo.</span></div>
+    </div>
+    <div class="bye rv d5"><b>Gracias.</b><span>60° Congreso Nacional SMM · Hermosillo 2027</span></div>
+  </div>
+</section>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drT">
+  <div class="dr-top"><small id="drAx"></small><h3 id="drT"></h3><button class="dr-x" id="drX" aria-label="Cerrar">×</button></div>
+  <div class="dr-body">
+    <div class="dr-sec"><small>Coordinación</small><div class="chips" id="drWho"></div></div>
+    <div class="dr-sec"><small>Integrantes</small><div class="cap" id="drCap"></div></div>
+    <div class="dr-sec"><small id="drFnL">Funciones principales</small><p class="note" id="drNote"></p><ul class="fn" id="drFn"></ul></div>
+    <div class="dr-sec" id="drKeyS"><small>Fecha clave</small><div class="key" id="drKey"></div></div>
+  </div>
+  <div class="dr-nav"><button id="drPrev">← Anterior</button><button id="drNext">Siguiente →</button></div>
+</aside>
+
+<script>
+/* =====================  DATOS (edita aquí)  ===================== */
+const EVENT = new Date(2027, 9, 18);
+
+const AXES = [
+  {groups:[
+   {name:"Académica", color:"var(--ax1)", items:[
+    {t:"Docencia", who:["Gloria Angelica Moreno Durazo"], max:3,
+     fn:["Talleres para docentes de preescolar a bachillerato","Trabajo conjunto con la Comisión de Educación de la SMM","Selección de talleristas, horarios y difusión"],
+     key:["31 may","Información de talleres al sitio de la SMM"]},
+    {t:"Sesiones Especiales Locales", who:["Daniel Olmos Liceaga"], max:2,
+     fn:["Mostrar la investigación que se hace en la UNISON","Definir títulos, formato y ponentes","Buscar balance de género y ponentes externos"],
+     key:["16 may","Títulos y coordinadores de las sesiones"]}
+   ]},
+   {name:"Divulgación", color:"var(--ax3)", items:[
+    {t:"De Joven a Joven", who:["Mayra Rosalia Tocto Erazo"], max:2,
+     fn:["Pláticas de universitarios en bachilleratos","Actividades artísticas o de divulgación (opcional)","Listas para constancias y programa"],
+     key:["2ª sem. jul","Nómina de participantes y colaboradores"]},
+    {t:"Matemáticas en la Calle", who:["Carolina Espinoza Villalba"], max:2,
+     fn:["Feria de divulgación en plazas públicas","Capacitación en cascada con la Comisión de Divulgación","Formar y dirigir al equipo local de la feria"]}
+   ]}
+  ]},
+  {groups:[
+   {name:"Logística", color:"var(--ax2)", items:[
+    {t:"Logística", block:true, who:["Eleazar Silvestre Castro","Cynthia Dennise Garcia Beltran","Adrian Vazquez Osorio"], max:9,
+     note:"Cinco coordinaciones a cargo de un mismo equipo, que decidirá cómo repartirlas.",
+     sub:[
+      {t:"Señalización", max:2, fn:"Señalética, croquis de la sede y avisos del día"},
+      {t:"Apoyo Operativo", max:1, fn:"Supervisión en sitio y rotación del staff"},
+      {t:"Suministro y Resguardo de Equipo", max:2, fn:"Préstamo, revisión y resguardo de cómputo y mobiliario"},
+      {t:"Servicios e Infraestructura", max:2, fn:"Auditorios, aulas, Internet, transporte y servicio médico"},
+      {t:"Apoyo Logístico", max:2, fn:"Traslado de equipo y apoyo en registro y eventos"}
+     ],
+     key:["15 abr","Relación de espacios previa a la visita técnica"]}
+   ]}
+  ]},
+  {groups:[
+   {name:"Eventos y difusión", color:"var(--ax4)", items:[
+    {t:"Actividades Culturales", who:["María del Rayo López Palizada"], max:2,
+     fn:["Eventos culturales sin costo para asistentes","Gestión con la universidad, municipio y estado","Asegurar los espacios para cada presentación"],
+     key:["30 ago","Agenda cultural confirmada"]},
+    {t:"Eventos Especiales", who:["Roberto Nuñez Gonzalez"], max:2,
+     fn:["Sede del registro del domingo","Brindis de bienvenida (200 – 250 personas)","Apoyo en la búsqueda de la cena de clausura"],
+     key:["30 jun","Lugar del brindis de bienvenida"]},
+    {t:"Difusión", who:["Misael Avendaño Camacho"], max:1,
+     fn:["Presencia en medios locales: radio, TV y digitales","Citas con autoridades para promover el congreso","Aviso a comercios cercanos a la sede"],
+     key:["31 ago","Difusión de plenarias, cursos y mesas"]},
+    {t:"Patrocinios y Convenios", who:["Eduardo Acuña Yeomans","Gudelia Figueroa Preciado"], max:2,
+     fn:["Patrocinios económicos y en especie","Convenios para uso de espacios públicos","Contenido del kit del congresista"],
+     key:["30 jun","Definición del kit con base en patrocinios"]}
+   ]}
+  ]},
+  {groups:[
+   {name:"Equidad", color:"var(--ax1)", items:[
+    {t:"Prevención de la Violencia de Género", who:["Maria Antonieta Rodriguez Ibarra"], max:1,
+     fn:["Mesas, conversatorios y conferencias","Material visual de sensibilización","Enlace con la Comisión de Equidad y Género de la SMM"]}
+   ]},
+   {name:"Administración", color:"var(--ax2)", items:[
+    {t:"Apoyo Administrativo", who:["Pedro Ignacio Loera Burnes","Lidia Trinidad Castro López"], max:2,
+     fn:["Trámites ante las instancias de la universidad","Seguimiento a citas con autoridades estatales y municipales","Logística de reuniones entre el comité y la SMM"]}
+   ]}
+  ]}
+];
+
+/* c = 1 si la entrega corresponde al comité local */
+const HITOS = [
+ ["2027-01-30","Difusión oficial del congreso en el sitio de la SMM","Junta Directiva SMM",0],
+ ["2027-02-13","Designación oficial del Comité Organizador Local","Junta Directiva SMM",0],
+ ["2027-02-14","Cartas de agradecimiento al Comité Central","Coordinación General del Congreso",0],
+ ["2027-02-27","Fechas de registro de ponencias, becas e inscripciones","Comité Organizador Central",0],
+ ["2027-02-27","Propuesta de coordinadores de áreas, sesiones, plenarias y mesas","Comité Organizador Central",0],
+ ["2027-03-13","Reseña de la institución sede","Comité local",1],
+ ["2027-03-13","Diseño del póster oficial","Comité local · Difusión",1],
+ ["2027-03-13","Selección de hoteles sede","Comité local",1],
+ ["2027-03-13","Espacios y auditorios preliminares para ponencias","Comité local · Infraestructura",1],
+ ["2027-03-31","Bloqueo de habitaciones y tarifas en la web","Coordinación General del Congreso",0],
+ ["2027-04-04","Cartas a coordinadores de áreas y sesiones","Coordinación General del Congreso",0],
+ ["2027-04-15","Relación de espacios y su uso, previa a la visita técnica","Comité local",1],
+ ["2027-05-02","Abre el registro de ponencias, becas e inscripción","Coordinación General del Congreso",0],
+ ["2027-05-08","Visita técnica: auditorios e Internet","Coordinación General · Comité local",1],
+ ["2027-05-16","Títulos y coordinadores de Sesiones Especiales Locales","Sesiones Especiales Locales",1],
+ ["2027-05-30","Cierre de propuestas de sesiones especiales","Coordinación General del Congreso",0],
+ ["2027-05-30","Reporte de requerimientos y faltantes en sitio","Comité local",1],
+ ["2027-05-31","Información de los Talleres de Docencia al sitio SMM","Docencia",1],
+ ["2027-06-15","Dictamen final de Sesiones Especiales","Coordinador de Sesiones Especiales",0],
+ ["2027-06-20","Cierre de becas y ponencias por solicitud","Coordinación General del Congreso",0],
+ ["2027-06-30","Listas de ponentes invitados","Coordinación General del Congreso",0],
+ ["2027-06-30","Espacios, días y número de carteles por área","Coordinador de Áreas · Comité local",1],
+ ["2027-06-30","Mobiliario, cómputo e Internet asegurados","Comité local · Suministro",1],
+ ["2027-06-30","Contenido del kit del congresista","Comité local · Patrocinios",1],
+ ["2027-06-30","Lugar del brindis de bienvenida","Comité local · Eventos Especiales",1],
+ ["2027-06-30","Recinto de la ceremonia de inauguración","Comité local",1],
+ ["2027-06-30","Conformación del presídium","Presidencia SMM",0],
+ ["2027-06-30","Lugar de la cena de clausura","Comité local · Coordinación General",1],
+ ["2027-06-30","Cartas a ponentes invitados","Coordinación General del Congreso",0],
+ ["2027-07-05","Cierre de registro de invitados por administradores","Coordinación General del Congreso",0],
+ ["2027-07-12","Nómina de participantes De Joven a Joven","De Joven a Joven",1,"2ª sem. jul"],
+ ["2027-07-15","Invitaciones al presídium","Coordinación General del Congreso",0],
+ ["2027-07-17","Seguimiento a ponencias por invitación","Coordinación General del Congreso",0],
+ ["2027-07-21","Registro en línea de pláticas invitadas","Coordinación General del Congreso",0],
+ ["2027-07-21","Exenciones y casos especiales","Coordinación General del Congreso",0],
+ ["2027-07-21","Dictamen de pláticas por solicitud","Coordinadores de Áreas",0],
+ ["2027-07-28","Dictamen de carteles","Coordinadores de Áreas",0],
+ ["2027-07-29","Notificaciones de aceptación a ponentes","Coordinación General del Congreso",0],
+ ["2027-08-01","Asignación de espacios para Difusión de Posgrados","Coordinación General del Congreso",0],
+ ["2027-08-16","Dictámenes de la Comisión de Becas","Comisión de Becas",0],
+ ["2027-08-16","Inicia la integración del programa académico","Coordinación General del Congreso",0],
+ ["2027-08-30","Agenda de eventos culturales confirmada","Actividades Culturales",1],
+ ["2027-08-31","Difusión de plenarias, cursos y mesas redondas","Difusión · Coordinación General",1],
+ ["2027-08-31","Guion y programa de la inauguración","Comité local · Coordinación General",1],
+ ["2027-08-31","Directorio de 100 integrantes del staff","Comité local · Logística",1],
+ ["2027-08-31","Rutas de transporte para becarios y asistentes","Comité local · Logística",1],
+ ["2027-09-08","Cancelaciones y cambios de último momento","Coordinación General del Congreso",0],
+ ["2027-09-10","Autobuses y rutas definitivas","Comité local · Logística",1],
+ ["2027-09-19","Validación final del programa extenso","Coordinación General del Congreso",0],
+ ["2027-09-30","Programa de mano a imprenta","Coordinación General · Comité Central",0],
+ ["2027-10-16","Armado de kits y montaje del registro","Comité local · Coordinación General",1,"Víspera"],
+ ["2027-10-17","Señalización, mapas y rotulación de salones","Comité local · Señalización",1,"Dom 17 oct"],
+ ["2027-10-18","60° Congreso Nacional de la SMM","Comité local y SMM",1,"18 – 22 oct"]
+].map(h=>({d:new Date(h[0]+"T12:00:00"),a:h[1],r:h[2],c:!!h[3],lbl:h[4]}));
+
+/* =====================  LÓGICA  ===================== */
+const MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const MESL=["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct"];
+const today=new Date(); today.setHours(0,0,0,0);
+const days=d=>Math.round((d-today)/864e5);
+const fmt=h=>h.lbl||`${h.d.getDate()} ${MES[h.d.getMonth()]}`;
+const $=s=>document.querySelector(s);
+
+/* cuenta regresiva */
+$("#cd").textContent=Math.max(0,days(EVENT)).toLocaleString("es-MX");
+
+/* comisiones */
+const flat=[];
+$("#axes").innerHTML=AXES.map((col,ci)=>`<div class="axis-col rv d${ci+1}">${col.groups.map(ax=>
+  `<div class="axis" style="--ax:${ax.color}"><h4>${ax.name}<em>${ax.items.reduce((n,i)=>n+(i.sub?i.sub.length:1),0)}</em></h4>${
+    ax.items.map(it=>{flat.push({...it,ax});const k=flat.length-1;
+      const who=`<span class="who">${it.who.map(w=>`<span>${w}</span>`).join("")}</span>`;
+      if(it.block) return `<button class="cm blk" data-k="${k}"><span class="subs">${it.sub.map(x=>`<span>${x.t}</span>`).join("")}</span><span class="row">${who}${seats(it)}</span></button>`;
+      return `<button class="cm" data-k="${k}"><span class="t">${it.t}</span><span class="row">${who}${seats(it)}</span></button>`}).join("")
+  }</div>`).join("")}</div>`).join("");
+function seats(it){let s="";for(let i=0;i<it.max;i++)s+=`<i class="${i<it.who.length?"":"e"}"></i>`;return `<span class="seats" aria-label="${it.who.length} de ${it.max}">${s}</span>`}
+
+let cur=-1;
+function openC(k){
+  cur=(k+flat.length)%flat.length; const it=flat[cur];
+  $("#drawer").style.setProperty("--ax",it.ax.color);
+  $("#drAx").textContent=it.sub?`${it.sub.length} coordinaciones`:it.ax.name; $("#drT").textContent=it.t;
+  $("#drWho").innerHTML=it.who.length?it.who.map(w=>`<span class="chip">${w}</span>`).join(""):`<span class="chip none">Por definir</span>`;
+  const free=it.max-it.who.length;
+  $("#drCap").innerHTML=`${seats(it)}<span>Máximo <b>${it.max}</b> ${it.max==1?"persona":"personas"}${free>0?` · ${free} ${free==1?"lugar disponible":"lugares disponibles"}`:""}</span>`;
+  $("#drFn").innerHTML=it.sub
+    ? it.sub.map(x=>`<li class="sb"><div><b>${x.t}</b><span>${x.fn}</span></div><em>máx. ${x.max}</em></li>`).join("")
+    : it.fn.map(f=>`<li>${f}</li>`).join("");
+  $("#drFnL").textContent=it.sub?"Coordinaciones":"Funciones principales";
+  $("#drNote").textContent=it.note||""; $("#drNote").style.display=it.note?"":"none";
+  $("#drKeyS").style.display=it.key?"":"none";
+  if(it.key)$("#drKey").innerHTML=`<b>${it.key[0]}</b><span>${it.key[1]}</span>`;
+  document.body.classList.add("open");
+}
+function closeC(){document.body.classList.remove("open");cur=-1}
+document.querySelectorAll(".cm").forEach(b=>b.onclick=()=>openC(+b.dataset.k));
+$("#scrim").onclick=closeC; $("#drX").onclick=closeC;
+$("#drPrev").onclick=()=>openC(cur-1); $("#drNext").onclick=()=>openC(cur+1);
+
+/* próximas fechas: agrupa por fecha y toma las siguientes 3 */
+function nextGroups(col,n){
+  const g=[];HITOS.filter(h=>h.c==col&&days(h.d)>=0).forEach(h=>{
+    const k=fmt(h);let x=g.find(y=>y.k==k);if(!x){if(g.length>=n)return;x={k,d:h.d,lbl:h.lbl,items:[]};g.push(x)}x.items.push(h)});
+  return g;
+}
+function evHTML(g){
+  if(!g.length)return `<div class="empty">Sin fechas pendientes.</div>`;
+  return g.map(x=>{const n=days(x.d);return `<div class="ev"><div class="dt"><b>${x.d.getDate()}</b><small>${MES[x.d.getMonth()]}</small></div><div><div class="in-d">${n===0?"Hoy":n===1?"Mañana":`En ${n} días`}</div><ul>${x.items.map(h=>`<li>${h.a}<span>${h.r}</span></li>`).join("")}</ul></div></div>`}).join("");
+}
+$("#nextCol").innerHTML=evHTML(nextGroups(true,3));
+$("#nextSmm").innerHTML=evHTML(nextGroups(false,3));
+
+/* línea de tiempo */
+let filt="all",selM=null;
+function visible(h){return filt=="all"||(filt=="col"?h.c:!h.c)}
+function renderTL(){
+  $("#months").innerHTML=MESL.map((m,i)=>{
+    const hs=HITOS.filter(h=>h.d.getMonth()==i&&h.d.getFullYear()==2027&&visible(h));
+    const past=new Date(2027,i+1,0)<today;
+    return `<button class="mo ${i==selM?"on":""} ${past?"past":""} ${i==9?"evm":""}" data-m="${i}"><b>${m}</b><span class="dots">${hs.map(h=>`<i class="${h.c?"c":""}"></i>`).join("")}</span><span class="ct">${hs.length} ${hs.length==1?"fecha importante":"fechas importantes"}</span></button>`}).join("");
+  document.querySelectorAll(".mo").forEach(b=>b.onclick=()=>{selM=+b.dataset.m;renderTL()});
+  const hs=HITOS.filter(h=>h.d.getMonth()==selM&&visible(h));
+  $("#list").innerHTML=hs.length?hs.map(h=>`<div class="it ${days(h.d)<0?"done":""}"><span class="d">${fmt(h)}</span><span class="a">${h.a}<span>${h.r}</span></span><span class="tag ${h.c?"c":"s"}">${h.c?"Comité local":"SMM"}</span></div>`).join(""):`<div class="empty">Sin fechas importantes en este mes para el filtro elegido.</div>`;
+}
+const firstNext=HITOS.find(h=>days(h.d)>=0);
+selM=firstNext&&firstNext.d.getFullYear()==2027?firstNext.d.getMonth():0;
+document.querySelectorAll("#flt button").forEach(b=>b.onclick=()=>{filt=b.dataset.f;document.querySelectorAll("#flt button").forEach(x=>x.classList.toggle("on",x==b));renderTL()});
+renderTL();
+
+/* contadores animados */
+function countUp(el){
+  if(el.dataset.done)return;el.dataset.done=1;const end=+el.dataset.count,pre=el.dataset.pre||"",plus=el.hasAttribute("data-plus"),t0=performance.now(),dur=1200;
+  (function f(t){const p=Math.min(1,(t-t0)/dur),v=Math.round(end*(1-Math.pow(1-p,3)));el.textContent=pre+v.toLocaleString("es-MX")+(plus&&p==1?"+":"");if(p<1)requestAnimationFrame(f)})(t0);
+}
+
+/* navegación tipo presentación */
+const slides=[...document.querySelectorAll(".slide")];
+let idx=0;
+$("#nav").innerHTML=slides.map((s,i)=>`<button aria-label="${s.dataset.title}" data-i="${i}"><span>${s.dataset.title}</span></button>`).join("");
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>go(+b.dataset.i));
+function go(i){i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({behavior:"smooth"})}
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){
+    e.target.classList.add("in");
+    e.target.querySelectorAll("[data-count]").forEach(countUp);
+    if(e.intersectionRatio>.5){
+      idx=slides.indexOf(e.target);
+      document.querySelectorAll("#nav button").forEach((b,i)=>b.classList.toggle("on",i==idx));
+      const dark=e.target.hasAttribute("data-dark");
+      $("#nav").classList.toggle("dark",dark);$("#pager").classList.toggle("dark",dark);
+      $("#pager").textContent=`${String(idx+1).padStart(2,"0")} / ${String(slides.length).padStart(2,"0")}`;
+    }
+  }
+}),{threshold:[.25,.55]});
+slides.forEach(s=>io.observe(s));
+
+document.addEventListener("keydown",e=>{
+  if(document.body.classList.contains("open")){
+    if(e.key=="Escape")closeC();
+    else if(e.key=="ArrowRight"||e.key=="ArrowDown"){e.preventDefault();openC(cur+1)}
+    else if(e.key=="ArrowLeft"||e.key=="ArrowUp"){e.preventDefault();openC(cur-1)}
+    return;
+  }
+  if(["ArrowDown","ArrowRight","PageDown"," "].includes(e.key)){e.preventDefault();go(idx+1)}
+  else if(["ArrowUp","ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();go(idx-1)}
+  else if(e.key=="Home"){e.preventDefault();go(0)}
+  else if(e.key=="End"){e.preventDefault();go(slides.length-1)}
+  else if(e.key.toLowerCase()=="f"){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()}
+});
+</script>
+</body>
+</html>
