@@ -71,7 +71,10 @@ h2{font:800 clamp(30px,4.2vw,54px)/1.05 var(--head);letter-spacing:-.025em;color
 .day.pre{border-top-color:var(--sky);background:#fbfcfe}
 .day small{font:600 12px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
 .day b{display:block;font:800 30px/1.1 var(--head);color:var(--navy);margin:2px 0}
-.day span{font-size:13px;color:var(--ink-2)}
+.acts{display:flex;flex-direction:column;gap:3px;margin-top:6px}
+.acts span{font-size:12.5px;line-height:1.3;color:var(--ink-2);padding-left:10px;position:relative}
+.acts span::before{content:"";position:absolute;left:0;top:7px;width:4px;height:4px;border-radius:50%;background:var(--blue-2)}
+.day.pre .acts span::before{background:var(--sky)}
 .venue{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(16px,2vw,28px)}
 .panel{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:clamp(18px,2vw,28px)}
 .panel h3{font:700 18px var(--head);color:var(--navy);margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
@@ -116,6 +119,7 @@ h2{font:800 clamp(30px,4.2vw,54px)/1.05 var(--head);letter-spacing:-.025em;color
 .subs span{font:600 12px/1.2 var(--body);color:var(--navy);background:var(--pale);padding:5px 8px;border-radius:7px}
 .cm.blk .who{font-weight:500;color:var(--ink);gap:3px}
 .cm.blk .row{flex-direction:column;align-items:flex-start;gap:10px}
+.cm.blk .seats{flex-wrap:wrap;width:61px;row-gap:5px}
 .cm .who.none{color:var(--ink-3);font-style:italic}
 .seats{display:flex;gap:4px;flex:none}
 .seats i{width:9px;height:9px;border-radius:50%;background:var(--ax)}
@@ -207,10 +211,15 @@ h2{font:800 clamp(30px,4.2vw,54px)/1.05 var(--head);letter-spacing:-.025em;color
 .empty{padding:22px 0;color:var(--ink-3);font-size:14px}
 
 /* ---------- 7 cierre ---------- */
+#s8{background:radial-gradient(900px 600px at 50% 0%,#1e3a8a 0%,transparent 60%),linear-gradient(160deg,#071a33,#0b2545 60%,#12345f);color:#fff;text-align:center}
+#s8 h2{color:#fff;font-size:clamp(40px,6vw,84px)}
+#s8 p{color:#cbd5e1;font-size:clamp(16px,1.5vw,21px);margin-top:14px}
+.q-mark{width:clamp(88px,10vw,128px);height:clamp(88px,10vw,128px);margin:0 auto 28px;border-radius:50%;border:2px solid rgba(147,197,253,.4);display:grid;place-items:center;font:800 clamp(44px,5vw,64px)/1 var(--head);color:#93c5fd;box-shadow:0 0 0 14px rgba(147,197,253,.06)}
+#s8 .bye{text-align:left}
 #s7{background:linear-gradient(160deg,#071a33,#0b2545 60%,#12345f);color:#fff}
 #s7 h2{color:#fff}
 #s7 .kicker{color:#93c5fd}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:clamp(24px,5vh,48px)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(24px,5vh,48px)}
 .st{border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:22px;background:rgba(255,255,255,.04)}
 .st .k{font:800 15px var(--head);color:#93c5fd;margin-bottom:12px}
 .st b{display:block;font:700 18px/1.25 var(--head);margin-bottom:6px}
@@ -316,12 +325,12 @@ h2{font:800 clamp(30px,4.2vw,54px)/1.05 var(--head);letter-spacing:-.025em;color
   <div class="wrap">
     <div class="head rv"><div class="kicker">Fechas acordadas y sede</div><h2>Una semana en la UNISON</h2></div>
     <div class="week">
-      <div class="day pre rv d1"><small>Dom</small><b>17</b><span>Registro y brindis de bienvenida</span></div>
-      <div class="day rv d1"><small>Lun</small><b>18</b><span>Congreso</span></div>
-      <div class="day rv d2"><small>Mar</small><b>19</b><span>Congreso</span></div>
-      <div class="day rv d2"><small>Mié</small><b>20</b><span>Congreso</span></div>
-      <div class="day rv d3"><small>Jue</small><b>21</b><span>Congreso</span></div>
-      <div class="day rv d3"><small>Vie</small><b>22</b><span>Congreso</span></div>
+      <div class="day pre rv d1"><small>Dom</small><b>17</b><div class="acts"><span>Registro y kits</span><span>Brindis de bienvenida</span></div></div>
+      <div class="day rv d1"><small>Lun</small><b>18</b><div class="acts"><span>Inauguración</span><span>2 plenarias</span><span>Sesiones de área y especiales</span><span>Cursos y talleres</span></div></div>
+      <div class="day rv d2"><small>Mar</small><b>19</b><div class="acts"><span>2 plenarias</span><span>Sesiones de área y especiales</span><span>Carteles y posgrados</span></div></div>
+      <div class="day rv d2"><small>Mié</small><b>20</b><div class="acts"><span>Plenaria</span><span>Sesiones matutinas</span><span>Tarde libre y cultural</span></div></div>
+      <div class="day rv d3"><small>Jue</small><b>21</b><div class="acts"><span>2 plenarias</span><span>Sesiones de área y especiales</span><span>Asamblea General SMM</span></div></div>
+      <div class="day rv d3"><small>Vie</small><b>22</b><div class="acts"><span>Plenaria</span><span>Premiación de carteles</span><span>Clausura y cena</span></div></div>
     </div>
     <div class="venue">
       <div class="panel rv d2">
@@ -351,8 +360,8 @@ h2{font:800 clamp(30px,4.2vw,54px)/1.05 var(--head);letter-spacing:-.025em;color
     <div class="head">
       <div class="rv"><div class="kicker">Comité Organizador Local</div><h2>15 comisiones</h2></div>
       <div class="lead-row rv d1">
-        <div class="leadc"><small>Coordinación general</small><b>Mauricio Toledo Acosta</b></div>
-        <div class="leadc sec"><small>Secretaría del comité</small><b>Manuel Adrian Acuña Zegarra</b></div>
+        <div class="leadc"><small>Coordinación general</small><b>Gerardo Mauricio Toledo Acosta</b></div>
+        <div class="leadc sec"><small>Secretario del comité</small><b>Manuel Adrian Acuña Zegarra</b></div>
       </div>
     </div>
     <div class="axes" id="axes"></div>
@@ -393,12 +402,19 @@ h2{font:800 clamp(30px,4.2vw,54px)/1.05 var(--head);letter-spacing:-.025em;color
   <div class="wrap">
     <div class="rv"><div class="kicker">Para arrancar</div><h2>Siguientes pasos</h2></div>
     <div class="steps">
-      <div class="st rv d1"><div class="k">01</div><b>Leer la guía de tu comisión</b><span>Funciones, fechas y experiencia de congresos anteriores.</span></div>
+      <div class="st rv d1"><div class="k">01</div><b>Leer la guía de tu comisión</b><span>Funciones, fechas y experiencia de congresos anteriores. Ver programas anteriores.</span></div>
       <div class="st rv d2"><div class="k">02</div><b>Integrar tu equipo</b><span>Proponer integrantes sin rebasar el máximo de tu comisión.</span></div>
-      <div class="st rv d3"><div class="k">03</div><b>Unirte a Teams</b><span>Un canal por comisión, con archivos y cronograma compartidos.</span></div>
-      <div class="st rv d4"><div class="k">04</div><b>Marcar tus fechas</b><span>Primer corte del comité local: 13 de marzo.</span></div>
+      <div class="st rv d3"><div class="k">03</div><b>Comenzar actividades concretas</b><span>Primeras tareas de cada comisión rumbo al 13 de marzo.</span></div>
     </div>
-    <div class="bye rv d5"><b>Gracias.</b><span>60° Congreso Nacional SMM · Hermosillo 2027</span></div>
+  </div>
+</section>
+
+<!-- 8 DUDAS -->
+<section class="slide" id="s8" data-title="Dudas y preguntas" data-dark>
+  <div class="wrap q">
+    <div class="q-mark rv">?</div>
+    <h2 class="rv d1">Dudas y preguntas</h2>
+    <div class="bye rv d3"><b>Gracias.</b><span>60° Congreso Nacional SMM · Hermosillo 2027</span></div>
   </div>
 </section>
 
