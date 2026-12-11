@@ -17,7 +17,7 @@
   --head:"Manrope",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth;overflow-anchor:none}
 body{overflow-x:clip;font-family:var(--body);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;line-height:1.45}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .slide{min-height:100vh;min-height:100dvh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,5vh,64px) clamp(20px,6vw,96px);position:relative}
@@ -66,8 +66,8 @@ h2{font:800 clamp(30px,4.2vw,54px)/1.05 var(--head);letter-spacing:-.025em;color
 .grp-label{grid-column:1/-1;font:600 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-top:6px}
 
 /* ---------- 3 sede ---------- */
-.week{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:clamp(20px,3.5vh,36px)}
-.day{background:var(--card);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);border-top:4px solid var(--blue)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:clamp(20px,3.5vh,36px)}
+.day{background:var(--card);border-radius:14px;padding:14px 14px;box-shadow:var(--shadow);border-top:4px solid var(--blue)}
 .day.pre{border-top-color:var(--sky);background:#fbfcfe}
 .day small{font:600 12px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
 .day b{display:block;font:800 30px/1.1 var(--head);color:var(--navy);margin:2px 0}
@@ -224,6 +224,19 @@ h2{font:800 clamp(30px,4.2vw,54px)/1.05 var(--head);letter-spacing:-.025em;color
 .st .k{font:800 15px var(--head);color:#93c5fd;margin-bottom:12px}
 .st b{display:block;font:700 18px/1.25 var(--head);margin-bottom:6px}
 .st span{font-size:14px;color:#cbd5e1}
+.st-x{text-align:left;color:#fff;cursor:pointer;transition:background .2s,border-color .2s}
+.st-x:hover,.st-x[aria-expanded="true"]{background:rgba(147,197,253,.1);border-color:rgba(147,197,253,.45)}
+.st .k{display:flex;justify-content:space-between;align-items:center}
+.plus{font-style:normal;width:22px;height:22px;margin:-4px 0;border-radius:50%;border:1px solid rgba(147,197,253,.5);display:grid;place-items:center;font-size:17px;line-height:1;transition:transform .3s}
+.st-x[aria-expanded="true"] .plus{transform:rotate(45deg)}
+.acts3{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.7,.2,1),margin .4s;margin-top:0}
+.acts3.on{grid-template-rows:1fr;margin-top:16px}
+.acts3-in{overflow:hidden;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.a3{background:#fff;color:var(--ink);border-radius:var(--r);padding:20px 22px;display:flex;flex-direction:column;gap:14px;justify-content:space-between;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.acts3.on .a3{opacity:1;transform:none}
+.acts3.on .a3:nth-child(2){transition-delay:.08s}.acts3.on .a3:nth-child(3){transition-delay:.16s}
+.a3 b{font:700 17px/1.3 var(--head);color:var(--navy)}
+.cmp{align-self:flex-start;font:600 12px var(--body);letter-spacing:.04em;color:var(--blue);background:var(--pale);padding:6px 11px;border-radius:999px}
 .bye{margin-top:clamp(30px,7vh,72px);display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.14);padding-top:24px}
 .bye b{font:800 clamp(26px,3vw,40px) var(--head);letter-spacing:-.02em}
 .bye span{color:#94a3b8;font-size:14px}
@@ -249,7 +262,7 @@ h2{font:800 clamp(30px,4.2vw,54px)/1.05 var(--head);letter-spacing:-.025em;color
   .rec{flex-wrap:wrap}.rec>div:nth-child(2){flex:1;min-width:0}
   .tiles,.req{grid-template-columns:repeat(2,minmax(0,1fr))}
   .rq .pill{white-space:normal}
-  .week{grid-template-columns:repeat(3,1fr)}
+  .week{grid-template-columns:repeat(4,1fr)}
   .months{grid-template-columns:repeat(5,1fr)}
   .nav,.pager,.hint{display:none}
   #s1 svg.arcs{opacity:.35;right:-30vw;width:110vw}
@@ -257,6 +270,7 @@ h2{font:800 clamp(30px,4.2vw,54px)/1.05 var(--head);letter-spacing:-.025em;color
   .it .tag{grid-column:2;justify-self:start}
 }
 @media (max-width:560px){.axes,.steps{grid-template-columns:1fr}}
+@media (max-width:900px){.acts3-in{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}}
 @media print{
   html{scroll-snap-type:none}.slide{min-height:auto;page-break-after:always}.rv{opacity:1;transform:none}.nav,.pager,.hint{display:none}
@@ -325,6 +339,7 @@ h2{font:800 clamp(30px,4.2vw,54px)/1.05 var(--head);letter-spacing:-.025em;color
   <div class="wrap">
     <div class="head rv"><div class="kicker">Fechas acordadas y sede</div><h2>Una semana en la UNISON</h2></div>
     <div class="week">
+      <div class="day pre rv d1"><small>Sáb</small><b>16</b><div class="acts"><span>Matemáticas en la calle</span></div></div>
       <div class="day pre rv d1"><small>Dom</small><b>17</b><div class="acts"><span>Registro y kits</span><span>Brindis de bienvenida</span></div></div>
       <div class="day rv d1"><small>Lun</small><b>18</b><div class="acts"><span>Inauguración</span><span>2 plenarias</span><span>Sesiones de área y especiales</span><span>Cursos y talleres</span></div></div>
       <div class="day rv d2"><small>Mar</small><b>19</b><div class="acts"><span>2 plenarias</span><span>Sesiones de área y especiales</span><span>Carteles y posgrados</span></div></div>
@@ -404,7 +419,14 @@ h2{font:800 clamp(30px,4.2vw,54px)/1.05 var(--head);letter-spacing:-.025em;color
     <div class="steps">
       <div class="st rv d1"><div class="k">01</div><b>Leer la guía de tu comisión</b><span>Funciones, fechas y experiencia de congresos anteriores. Ver programas anteriores.</span></div>
       <div class="st rv d2"><div class="k">02</div><b>Integrar tu equipo</b><span>Proponer integrantes sin rebasar el máximo de tu comisión.</span></div>
-      <div class="st rv d3"><div class="k">03</div><b>Comenzar actividades concretas</b><span>Primeras tareas de cada comisión rumbo al 13 de marzo.</span></div>
+      <button class="st st-x rv d3" id="st3" aria-expanded="false" aria-controls="acts3"><div class="k">03 <i class="plus">+</i></div><b>Comenzar actividades concretas</b><span>Primeras tareas de cada comisión rumbo al 13 de marzo.</span></button>
+    </div>
+    <div class="acts3" id="acts3" aria-hidden="true">
+      <div class="acts3-in">
+        <div class="a3"><b>Registro e inspección de espacios</b><span class="cmp">Logística</span></div>
+        <div class="a3"><b>Comenzar a definir opciones de patrocinadores</b><span class="cmp">Patrocinios y Convenios</span></div>
+        <div class="a3"><b>Primer acercamiento para el diseño del póster</b><span class="cmp">Difusión</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -624,6 +646,9 @@ const firstNext=HITOS.find(h=>days(h.d)>=0);
 selM=firstNext&&firstNext.d.getFullYear()==2027?firstNext.d.getMonth():0;
 document.querySelectorAll("#flt button").forEach(b=>b.onclick=()=>{filt=b.dataset.f;document.querySelectorAll("#flt button").forEach(x=>x.classList.toggle("on",x==b));renderTL()});
 renderTL();
+
+/* paso 03 desplegable */
+$("#st3").onclick=()=>{const on=$("#acts3").classList.toggle("on");$("#st3").setAttribute("aria-expanded",on);$("#acts3").setAttribute("aria-hidden",!on)};
 
 /* contadores animados */
 function countUp(el){
